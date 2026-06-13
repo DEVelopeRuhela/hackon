@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* ── ARYA Custom Theme ──────────────────────────────────────────────── */
+
+@theme {
+  --color-arya-bg: #0a0a0f;
+  --color-arya-surface: #12131a;
+  --color-arya-card: #1a1b26;
+  --color-arya-card-hover: #1f2133;
+  --color-arya-border: #2a2b3d;
+  --color-arya-border-light: #3a3b5d;
+
+  --color-arya-text: #e4e4ef;
+  --color-arya-text-dim: #8888a4;
+  --color-arya-text-muted: #5c5c7a;
+
+  --color-arya-orange: #ff6b2c;
+  --color-arya-orange-glow: #ff6b2c40;
+  --color-arya-teal: #2dd4bf;
+  --color-arya-teal-glow: #2dd4bf30;
+  --color-arya-blue: #3b82f6;
+  --color-arya-blue-glow: #3b82f630;
+  --color-arya-red: #ef4444;
+  --color-arya-red-glow: #ef444440;
+  --color-arya-green: #22c55e;
+  --color-arya-green-glow: #22c55e30;
+  --color-arya-purple: #a78bfa;
+  --color-arya-yellow: #fbbf24;
+}
+
+/* ── Global base ───────────────────────────────────────────────────── */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-arya-bg);
+    color: var(--color-arya-text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-arya-border);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-arya-border-light);
+  }
+}
+
+/* ── Animations ────────────────────────────────────────────────────── */
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
